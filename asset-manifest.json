@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/M27-Playlist/static/css/main.9c9471a9.css",
+    "main.js": "/M27-Playlist/static/js/main.5701db78.js",
+    "index.html": "/M27-Playlist/index.html",
+    "main.9c9471a9.css.map": "/M27-Playlist/static/css/main.9c9471a9.css.map",
+    "main.5701db78.js.map": "/M27-Playlist/static/js/main.5701db78.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.9c9471a9.css",
+    "static/js/main.5701db78.js"
+  ]
+}
