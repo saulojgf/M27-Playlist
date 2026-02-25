@@ -1,0 +1,211 @@
+@charset "UTF-8";
+.header {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 10vh;
+  min-height: 60px;
+  max-height: 80px;
+  background-color: #000;
+  color: #fff;
+}
+.header .logo-ctner {
+  /* border: 1px solid red; */
+  height: 80%;
+}
+.header .logo-ctner .logo {
+  height: 100%;
+}
+
+main {
+  display: flex;
+  gap: 5px;
+  background-color: #000;
+  height: 90vh;
+  padding-inline: 5px;
+  color: #fff;
+}
+main .Playlists-ctner, main .Songs-ctner {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+main .Playlists-ctner {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-inline: 5px;
+}
+main .Playlists-ctner .playlist_hdr {
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 10px;
+  background-color: rgba(105, 220, 255, 0.5);
+  border-radius: 5px;
+  margin-top: 5px;
+}
+main .Playlists-ctner .songs_hdr {
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 5px;
+  background-color: rgba(246, 244, 244, 0.3);
+  border-radius: 5px;
+}
+main .Playlists-ctner .songs_hdr > div {
+  width: 25%;
+}
+main .Playlists-ctner .playlist_items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+main .Playlists-ctner .playlist_items .playlist_song {
+  background-color: rgba(245, 234, 234, 0.1);
+  border-radius: 5px;
+  padding-inline: 5px;
+  display: grid;
+  gap: 5px;
+  grid-template-columns: 25% 25% auto 35%;
+}
+main .Playlists-ctner .playlist_items .playlist_song > div {
+  height: 30px;
+  line-height: 30px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+main .Playlists-ctner .playlist_items .playlist_song {
+  /*
+  .song_title {
+      //background-color: aquamarine;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+  }
+  .song_artist {
+      //background-color: rgb(28, 150, 109);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+  }
+  .song_time {
+      //background-color: rgb(168, 240, 35);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+  }
+  .song_album {
+      //background-color: rgb(196, 150, 51);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+  }
+  */
+}
+
+.Songs-ctner {
+  width: 70%;
+  padding: 5px;
+}
+.Songs-ctner .songs_hdr {
+  height: 50px;
+  background-color: rgba(105, 220, 255, 0.5);
+  border-radius: 5px;
+  text-align: center;
+  line-height: 50px;
+}
+
+.wrap__table {
+  display: grid;
+  grid-template-columns: auto 1.5fr 1fr 1fr auto auto;
+  grid-auto-rows: auto;
+  counter-reset: song;
+}
+
+.table__hdr, .table__song {
+  list-style: none;
+  display: contents;
+}
+.table .hdr > li, .table .song > li {
+  padding: 7px;
+}
+.table .hdr > li {
+  border-bottom: 1px solid #fff;
+  margin-bottom: 10px;
+  position: relative;
+}
+.table .hdr:hover > li:not(:first-child):not(:nth-child(5)):not(:last-child)::after {
+  color: #f7f5f5;
+  content: "│";
+  position: absolute;
+  right: 0;
+}
+.table .song > li:not(:nth-child(2)) {
+  height: 100%;
+  line-height: 40px;
+}
+.table .song > li:first-child {
+  border-radius: 5px 0 0 5px;
+  text-align: end;
+}
+.table .song > li:last-child {
+  border-radius: 0 5px 5px 0;
+}
+.table .song > li, .table .song p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.table .song:hover > li {
+  background-color: rgba(253, 253, 253, 0.1254901961);
+}
+.table .song:hover .song__icon--check {
+  visibility: visible;
+}
+.table .song:hover .song__num::before {
+  content: "▶";
+}
+.table .song__icon--check {
+  visibility: hidden;
+}
+.table .song__title {
+  display: grid;
+  grid-template: "img aname" auto "img artis" auto/40px auto;
+  -moz-column-gap: 5px;
+       column-gap: 5px;
+  align-items: center;
+}
+.table .song .title__name {
+  grid-area: aname;
+  align-self: self-end;
+}
+.table .song .title__arti {
+  grid-area: artis;
+  align-self: self-start;
+}
+.table .song .title__img {
+  grid-area: img;
+  width: 100%;
+  border-radius: 5px;
+}
+@container songs (max-width: 700px) {
+  .table {
+    grid-template-columns: auto 1fr 1fr auto auto;
+  }
+  .table .hdr__date, .table .song__date {
+    display: none;
+  }
+}
+
+.popup-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 200px;
+  width: 300px;
+  background-color: rgb(0, 0, 0);
+}/*# sourceMappingURL=App.css.map */

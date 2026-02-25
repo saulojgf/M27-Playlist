@@ -1,0 +1,241 @@
+.header {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 10vh;
+  min-height: 60px;
+  max-height: 80px;
+  background-color: #000;
+  color: #fff;
+
+ .logo-ctner{
+    /* border: 1px solid red; */
+    height: 80%;
+
+    .logo {
+        height: 100%;
+        }
+    }
+}
+
+main {
+    display: flex;
+    gap: 5px;
+    background-color: #000;
+    height: 90vh;
+    padding-inline: 5px;
+    color: #fff;
+
+    .Playlists-ctner, .Songs-ctner {
+       background-color: rgba(255, 255, 255, 0.1);
+       border-radius: 5px;
+    }
+
+    .Playlists-ctner {
+        width: 30%; 
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-inline: 5px;
+        .playlist_hdr {
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-inline: 10px;
+            background-color: rgba(105, 220, 255, 0.5);
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .songs_hdr {
+            height: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-inline: 5px;
+            background-color: rgba(246, 244, 244, 0.3);
+            border-radius: 5px;
+            > div {
+                width: 25%;
+            }
+        }
+        .playlist_items {
+            //padding-inline: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            .playlist_song {
+                background-color: rgba(245, 234, 234, 0.1);
+                border-radius: 5px;
+                padding-inline: 5px;
+                display: grid;
+                gap: 5px;
+                grid-template-columns: 25% 25% auto 35%;
+
+                > div {
+                    //background-color: rgba(127, 255, 212, 0.164);
+                    height: 30px;
+                    line-height: 30px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                /*
+                .song_title {
+                    //background-color: aquamarine;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                .song_artist {
+                    //background-color: rgb(28, 150, 109);
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                .song_time {
+                    //background-color: rgb(168, 240, 35);
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                .song_album {
+                    //background-color: rgb(196, 150, 51);
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    overflow: hidden;
+                }
+                */
+            }
+        }
+    }
+        
+}
+
+    .Songs-ctner {
+        width: 70%;
+        padding: 5px;
+        .songs_hdr {
+            height: 50px;
+            background-color: rgba(105, 220, 255, 0.5);
+            border-radius: 5px;
+            text-align: center;
+            line-height: 50px;
+        }
+    }
+
+.wrap {
+    &__table {
+      display: grid;
+      grid-template-columns: auto 1.5fr 1fr 1fr auto auto;
+      grid-auto-rows: auto;
+      counter-reset: song;
+    //   outline: 1px dotted #00ff73;
+    }
+}
+
+.table {
+    &__hdr, &__song {
+    list-style: none;
+    display: contents;
+    }
+
+    .hdr > li, .song > li {
+    padding: 7px;
+    }
+
+    .hdr {
+    > li {
+        border-bottom: 1px solid #fff;
+        margin-bottom: 10px;
+        position: relative;
+    }
+
+    &:hover > li:not(:first-child):not(:nth-child(5)):not(:last-child)::after {
+        color:#f7f5f5;
+        content: "\2502";
+        position: absolute;
+        right: 0;
+    }
+    }
+
+    .song {
+
+
+    > li:not(:nth-child(2)) {
+        height: 100%;
+        line-height: 40px;
+        // outline: 1px dashed violet;
+    }
+
+    > li:first-child {
+        border-radius: 5px 0 0 5px;
+        text-align: end;
+
+    }
+
+    > li:last-child {
+        border-radius: 0 5px 5px 0;
+    }
+
+    > li, p {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        // outline: 1px solid #fff;
+    }
+
+    &:hover {
+        > li {
+        background-color: #fdfdfd20;
+        }
+        .song__icon--check {
+        visibility: visible;
+        }
+        .song__num::before {
+        content: "\25B6";
+        }
+    }
+
+    &__icon--check {
+        visibility: hidden;
+    }
+
+    &__title {
+        display: grid;
+        grid-template: 
+        "img aname" auto
+        "img artis" auto
+        / 40px auto;
+        column-gap: 5px;
+        align-items: center;
+    }
+    .title {
+        // > * {outline: 1px solid wheat;}
+        &__name {grid-area: aname; align-self: self-end;}
+        &__arti {grid-area: artis; align-self: self-start;}
+        &__img  {
+        grid-area: img; 
+        width: 100%;
+        border-radius: 5px;
+        }
+    }
+    }
+    @container songs (max-width: 700px) {
+    grid-template-columns: auto 1fr 1fr auto auto;
+    .hdr__date, .song__date {
+        display: none;
+    }
+    }
+}
+
+.popup-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    // transform: translate(-50%, -50%);
+    height: 200px;
+    width: 300px;
+    background-color: rgb(0, 0, 0);
+}
+
